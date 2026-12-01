@@ -70,7 +70,7 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
 }
 .loader-veil{
   position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(255,253,245,.52) 0%,rgba(255,253,245,0) 26%,rgba(255,253,245,0) 74%,rgba(89,8,35,.32) 100%);
+  background:linear-gradient(180deg,rgba(255,253,245,.94) 0%,rgba(255,253,245,.82) 18%,rgba(255,253,245,.38) 32%,rgba(255,253,245,0) 43%,rgba(255,253,245,0) 76%,rgba(89,8,35,.36) 100%);
 }
 .loader-logo{
   position:relative;z-index:2;
