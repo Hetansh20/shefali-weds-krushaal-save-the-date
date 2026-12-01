@@ -195,7 +195,7 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
 }
 .h-sentence{
   font-family:var(--serif);
-  font-size:clamp(20px,5.1cqw,30px);
+  font-size:clamp(18px,4.8cqw,30px);
   font-weight:400;
   line-height:1.45;
   color:var(--ivory);
@@ -204,7 +204,7 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
 .h-date-em{
   display:inline-block;
   margin-top:clamp(4px,1.2cqw,10px);
-  font-size:clamp(23px,5.8cqw,34px);
+  font-size:clamp(21px,5.6cqw,34px);
   font-weight:700;
   color:#FFF3D1;
   letter-spacing:.02em;
@@ -235,13 +235,14 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
 .diamond{width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
 .love{
   color:var(--rasp);
-  font-size:clamp(13px,2.3vw,16px);
+  font-size:clamp(12px,2.2vw,16px);
   font-weight:700;
-  letter-spacing:.2em;
+  letter-spacing:.18em;
+  max-width:calc(100% - 92px);
 }
 
 /* music */
-.music{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,253,245,.92);display:flex;gap:3px;align-items:flex-end;justify-content:center;padding:14px 0;cursor:pointer;box-shadow:0 4px 14px rgba(89,8,35,.16)}
+.music{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:40;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,253,245,.92);display:flex;gap:3px;align-items:flex-end;justify-content:center;padding:12px 0;cursor:pointer;box-shadow:0 4px 14px rgba(89,8,35,.16)}
 .music span{width:3px;height:6px;background:var(--dark-rose);border-radius:2px}
 .music.on span{animation:eq 1s ease-in-out infinite}
 .music.on span:nth-child(2){animation-delay:.25s}
