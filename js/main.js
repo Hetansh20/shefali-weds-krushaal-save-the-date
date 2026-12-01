@@ -3,18 +3,20 @@
   const get = (o, p) => p.split('.').reduce((a, k) => a && a[k], o);
   document.querySelectorAll('[data-cfg]').forEach(el => { const v = get(C, el.dataset.cfg); if (v) el.textContent = v; });
 
-  // --- music (autoplay with seamless first-gesture fallback if browser blocks unmuted autoplay) ---
-  const mb = $('#music'); let audio, fade, started = false;
-  function ramp(to, done) { clearInterval(fade); const step = C.music.volume / (C.music.fadeMs / 50); fade = setInterval(() => { const v = audio.volume + (to > audio.volume ? step : -step); audio.volume = Math.min(1, Math.max(0, v)); if (Math.abs(audio.volume - to) < step) { audio.volume = to; clearInterval(fade); done && done(); } }, 50); }
-  function play() {
+  // --- music (starts from loading screen with seamless first-gesture fallback) ---
+  const mb = $('#music'), ls = $('#loaderSound'); let audio, fade, started = false;
+  function ramp(to, done, ms = C.music.fadeMs) { clearInterval(fade); const step = C.music.volume / Math.max(1, ms / 50); fade = setInterval(() => { const v = audio.volume + (to > audio.volume ? step : -step); audio.volume = Math.min(1, Math.max(0, v)); if (Math.abs(audio.volume - to) < step) { audio.volume = to; clearInterval(fade); done && done(); } }, 50); }
+  function play(fast) {
     if (!audio) return;
-    audio.volume = 0;
+    audio.volume = fast ? 0.15 : 0;
     return audio.play().then(() => {
       started = true;
+      if (ls) ls.hidden = true;
+      mb.hidden = false;
       mb.classList.add('on');
       mb.setAttribute('aria-pressed', 'true');
-      ramp(C.music.volume);
-    }).catch(() => { });
+      ramp(C.music.volume, null, fast ? 650 : C.music.fadeMs);
+    }).catch(() => { if (ls && !started) ls.hidden = false; });
   }
   function pause() {
     if (!audio) return;
@@ -25,20 +27,20 @@
   const unlock = e => {
     if (!audio || started || mb.dataset.user) return;
     if (e && e.target && e.target.closest && e.target.closest('#music')) return;
-    play();
+    play(true);
   };
   try {
     audio = new Audio();
     audio.loop = true;
     audio.autoplay = true;
     audio.preload = 'auto';
-    audio.addEventListener('loadedmetadata', () => { mb.hidden = false; });
-    audio.addEventListener('canplay', () => { if (!started && !mb.dataset.user) play(); }, { once: true });
+    audio.addEventListener('loadedmetadata', () => { mb.hidden = false; if (!started && !mb.dataset.user) play(true); });
+    audio.addEventListener('canplay', () => { if (!started && !mb.dataset.user) play(true); }, { once: true });
     audio.addEventListener('error', () => { mb.hidden = true; audio = null; });
     audio.src = C.music.src;
-    play();
+    play(true);
   } catch (e) { }
-  ['pointerdown', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, unlock, { passive: true, capture: true }));
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlock, { passive: true, capture: true }));
   mb.addEventListener('click', () => { if (!audio) return; mb.dataset.user = 1; audio.paused ? play() : pause(); });
   document.addEventListener('visibilitychange', () => { if (audio && document.hidden && !audio.paused) audio.pause(); else if (audio && mb.classList.contains('on')) audio.play().catch(() => { }); });
 
