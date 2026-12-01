@@ -23,6 +23,6 @@ window.WEDDING_CONFIG = {
     Sangeet: [["Black", "#171717"], ["Midnight Blue", "#192D50"], ["Dark Blue", "#34445D"], ["Dark Charcoal", "#35303E"]],
     Wedding: [["Olive Green", "#808C65"], ["Off White", "#FAF7ED"], ["Light Pink", "#E9BFC7"], ["Soft Neutral", "#E4DCD1"]]
   },
-  music: { src: "assets/audio/wedding-music.mp3", volume: 0.5, fadeMs: 1600 },
+  music: { src: "assets/audio/wedding-music.mp3", volume: 0.7, fadeMs: 900 },
   petals: { count: 520, brushRadius: 46, revealThreshold: 0.7, lowEndScale: 0.65, floating: 10, floatingAfterReveal: 26 }
 };
