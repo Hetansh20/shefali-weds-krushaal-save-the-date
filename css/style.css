@@ -236,16 +236,7 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
   font-size:clamp(12px,2.2vw,16px);
   font-weight:700;
   letter-spacing:.18em;
-  max-width:calc(100% - 92px);
 }
-
-/* music */
-.music{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:40;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,253,245,.92);display:flex;gap:3px;align-items:flex-end;justify-content:center;padding:12px 0;cursor:pointer;box-shadow:0 4px 14px rgba(89,8,35,.16)}
-.music span{width:3px;height:6px;background:var(--dark-rose);border-radius:2px}
-.music.on span{animation:eq 1s ease-in-out infinite}
-.music.on span:nth-child(2){animation-delay:.25s}
-.music.on span:nth-child(3){animation-delay:.5s}
-@keyframes eq{50%{height:16px}}
 
 :focus-visible{outline:2px solid var(--dark-rose);outline-offset:3px}
 
