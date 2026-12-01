@@ -78,12 +78,6 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
   opacity:0;transform:scale(.94);
   animation:logoIn 1.3s .1s cubic-bezier(.2,.7,.2,1) forwards;
 }
-.loader-sound{
-  position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;
-  font-family:var(--serif);font-size:14px;letter-spacing:.08em;white-space:nowrap;
-  color:var(--ivory);background:rgba(89,8,35,.72);border:1px solid rgba(214,182,109,.65);
-  padding:8px 18px;border-radius:99px;pointer-events:none;
-}
 @keyframes logoIn{to{opacity:1;transform:none}}
 #floaters{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
 
@@ -185,7 +179,7 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
   left:50%;
   top:17.5%;
   height:47.5%;
-  width:76%;
+  width:78%;
   transform:translateX(-50%);
   z-index:2;
   color:var(--ivory);
@@ -198,7 +192,7 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
 }
 .h-sentence{
   font-family:var(--serif);
-  font-size:clamp(17px,4.5cqw,27px);
+  font-size:clamp(17px,4.4cqw,26px);
   font-weight:400;
   line-height:1.45;
   color:var(--ivory);
@@ -207,10 +201,11 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
 .h-date-em{
   display:inline-block;
   margin-top:clamp(6px,1.6cqw,12px);
-  font-size:clamp(24px,6.6cqw,40px);
+  font-size:clamp(27px,8.2cqw,46px);
   font-weight:700;
   color:#FFF3D1;
-  letter-spacing:.02em;
+  letter-spacing:.015em;
+  line-height:1.2;
 }
 .h-date-em sup{
   font-size:.55em;

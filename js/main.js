@@ -3,20 +3,19 @@
   const get = (o, p) => p.split('.').reduce((a, k) => a && a[k], o);
   document.querySelectorAll('[data-cfg]').forEach(el => { const v = get(C, el.dataset.cfg); if (v) el.textContent = v; });
 
-  // --- music (starts from loading screen with seamless first-gesture fallback) ---
-  const mb = $('#music'), ls = $('#loaderSound'); let audio, fade, started = false;
+  // --- music (starts automatically on page open, with silent gesture fallback if browser blocks autoplay) ---
+  const mb = $('#music'); let audio, fade, started = false;
   function ramp(to, done, ms = C.music.fadeMs) { clearInterval(fade); const step = C.music.volume / Math.max(1, ms / 50); fade = setInterval(() => { const v = audio.volume + (to > audio.volume ? step : -step); audio.volume = Math.min(1, Math.max(0, v)); if (Math.abs(audio.volume - to) < step) { audio.volume = to; clearInterval(fade); done && done(); } }, 50); }
   function play(fast) {
     if (!audio) return;
     audio.volume = fast ? 0.15 : 0;
     return audio.play().then(() => {
       started = true;
-      if (ls) ls.hidden = true;
       mb.hidden = false;
       mb.classList.add('on');
       mb.setAttribute('aria-pressed', 'true');
       ramp(C.music.volume, null, fast ? 650 : C.music.fadeMs);
-    }).catch(() => { if (ls && !started) ls.hidden = false; });
+    }).catch(() => { });
   }
   function pause() {
     if (!audio) return;
