@@ -193,11 +193,23 @@
   const imgs = [...document.querySelectorAll('#loader img')].map(i => new Promise(r => { i.complete ? r() : (i.onload = i.onerror = r); }));
   const fonts = Promise.race([document.fonts ? document.fonts.ready : 0, new Promise(r => setTimeout(r, 2000))]);
 
-  Promise.all([audioReady, ...imgs, fonts]).then(() => {
+  let loaderDone = false, loaderTimer = null;
+  function dismissLoader() {
+    if (loaderDone || !loader) return;
+    loaderDone = true;
+    clearTimeout(loaderTimer);
+    loader.classList.add('out');
+    setTimeout(() => loader.remove(), 1000);
+  }
+  if (loader) {
+    loader.addEventListener('click', () => {
+      if (audio && !userPaused && (audio.paused || !playbackConfirmed)) attemptPlay(true);
+      setTimeout(dismissLoader, 350);
+    });
+  }
+
+  Promise.all([audioReady, ...imgs]).then(() => {
     loader.classList.add('ready');
-    setTimeout(() => {
-      loader.classList.add('out');
-      setTimeout(() => loader.remove(), 1000);
-    }, reduce ? 100 : 3600);
+    loaderTimer = setTimeout(dismissLoader, reduce ? 100 : 3600);
   });
 })();
