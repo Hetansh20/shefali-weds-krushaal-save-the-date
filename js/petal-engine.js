@@ -15,7 +15,7 @@
     const c = document.createElement('canvas'); c.width = c.height = px; const g = c.getContext('2d');
     const k1 = rnd(-.12, .12), k2 = rnd(-.1, .1), w = rnd(.5, .64), curl = rnd(.5, .66);
     g.translate(px / 2, px / 2); g.scale(px * .78, px * .78);
-    g.shadowColor = 'rgba(0, 42, 56, .26)'; g.shadowBlur = px * .045; g.shadowOffsetY = px * .014;
+    g.shadowColor = 'rgba(72, 10, 32, .25)'; g.shadowBlur = px * .045; g.shadowOffsetY = px * .014;
     g.beginPath(); g.moveTo(0, .5);
     g.bezierCurveTo(-w, .38, -w - .06 + k1, -.2, -.17 + k2, -.5);
     g.quadraticCurveTo(k2 * 2, -curl, .17 + k2, -.5);

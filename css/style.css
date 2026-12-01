@@ -4,6 +4,8 @@
   --peacock-green:#0E7C6B;
   --emerald:#198F70;
   --rasp:#B43D69;
+  --dark-rose:#8E123B;
+  --deep-rose:#590823;
   --lily:#F3A6BC;
   --olive:#84965B;
   --gold:#D6B66D;
@@ -15,34 +17,32 @@
   --ink:#1D2A30;
   --muted:#475D5C;
 
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --disp:'Playfair Display',Georgia,serif;
-  --sans:'Jost',system-ui,sans-serif;
-  --script:'Great Vibes',cursive;
+  --serif:'Baskerville Old Face','Baskerville','Libre Baskerville',Georgia,serif;
+  --script:'BallantinesScriptEF','Ballantines Script EF','Alex Brush','Great Vibes',cursive;
 }
 
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  background:radial-gradient(circle at 18% 20%,rgba(243,166,188,.14),transparent 45%),
+  background:radial-gradient(circle at 18% 20%,rgba(243,166,188,.18),transparent 45%),
              radial-gradient(circle at 82% 80%,rgba(14,124,107,.10),transparent 45%),
              #EFECE0;
   color:var(--ink);
   font-family:var(--serif);
   overflow-x:hidden;
-  font-size:clamp(17px,4.2vw,20px);
+  font-size:clamp(16px,4vw,19px);
 }
 main{
   max-width:760px;
   margin:0 auto;
   background:var(--ivory);
   overflow:hidden;
-  box-shadow:0 0 60px rgba(0,70,92,.10);
+  box-shadow:0 0 60px rgba(89,8,35,.10);
 }
 section{position:relative;padding:clamp(58px,12vw,96px) clamp(20px,6vw,48px);text-align:center}
-.label{font-family:var(--sans);font-size:clamp(13px,2.2vw,16px);letter-spacing:.26em;text-transform:uppercase;font-weight:400}
-.label.sm{font-size:clamp(13px,2.4vw,16px)}
+.label{font-family:var(--serif);font-size:clamp(14px,2.2vw,18px);letter-spacing:.22em;text-transform:uppercase;font-weight:400}
+.label.sm{font-size:clamp(12px,2.2vw,15px)}
 
 svg.deco{position:absolute;pointer-events:none;z-index:1}
 
@@ -53,15 +53,34 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
 .hero-bl{bottom:-14px;left:-12px}
 .hero-br{bottom:-14px;right:-12px;transform:scaleX(-1)}
 
-/* loader */
+/* loader with couple photo background */
 #loader{
   position:fixed;inset:0;z-index:50;
-  background:radial-gradient(circle at 50% 45%,var(--ivory) 0%,var(--cream) 78%);
-  display:grid;place-items:center;
+  background:var(--cream);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding-top:clamp(18px,4.5svh,44px);
+  overflow:hidden;
   transition:opacity 1s ease,visibility 1s;
 }
 #loader.out{opacity:0;visibility:hidden}
-#loader img{width:min(62vw,300px);height:auto;opacity:0;transform:scale(.95);animation:logoIn 1.3s .1s cubic-bezier(.2,.7,.2,1) forwards}
+.loader-bg{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 28%;
+  filter:saturate(1.02) brightness(1.02);
+}
+.loader-veil{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,253,245,.72) 0%,rgba(255,253,245,.26) 44%,rgba(89,8,35,.22) 100%);
+}
+.loader-logo{
+  position:relative;z-index:2;
+  width:min(48vw,220px);height:auto;
+  padding:10px;
+  background:radial-gradient(circle,rgba(255,253,245,.78) 0%,rgba(255,253,245,.38) 56%,transparent 78%);
+  border-radius:50%;
+  opacity:0;transform:scale(.94);
+  animation:logoIn 1.3s .1s cubic-bezier(.2,.7,.2,1) forwards;
+}
 @keyframes logoIn{to{opacity:1;transform:none}}
 #floaters{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
 
@@ -69,15 +88,15 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
 .hero{
   min-height:100vh;min-height:100svh;
   background:
-    radial-gradient(circle at 10% 14%,rgba(243,166,188,.18),transparent 42%),
-    radial-gradient(circle at 88% 16%,rgba(25,143,112,.12),transparent 42%),
-    radial-gradient(circle at 14% 86%,rgba(14,124,107,.11),transparent 42%),
-    radial-gradient(circle at 88% 84%,rgba(243,166,188,.16),transparent 44%),
+    radial-gradient(circle at 10% 14%,rgba(243,166,188,.22),transparent 44%),
+    radial-gradient(circle at 88% 16%,rgba(25,143,112,.11),transparent 42%),
+    radial-gradient(circle at 14% 86%,rgba(14,124,107,.10),transparent 42%),
+    radial-gradient(circle at 88% 84%,rgba(243,166,188,.20),transparent 44%),
     radial-gradient(circle at 50% 42%,var(--ivory) 0%,var(--cream) 100%);
   color:var(--ink);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:clamp(9px,1.9svh,18px);
-  padding:calc(22px + env(safe-area-inset-top)) clamp(8px,3.2vw,32px) calc(26px + env(safe-area-inset-bottom));
+  gap:clamp(7px,1.5svh,14px);
+  padding:calc(20px + env(safe-area-inset-top)) clamp(8px,3.2vw,32px) calc(24px + env(safe-area-inset-bottom));
 }
 .hero>*{position:relative;z-index:2}
 .hero>svg.deco{position:absolute;z-index:1}
@@ -86,52 +105,67 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:clamp(3px,.8svh,7px);
+  gap:clamp(2px,.6svh,6px);
   max-width:100%;
 }
 .save-date{
   color:var(--rasp);
-  font-size:clamp(16px,2.8vw,22px);
-  font-weight:500;
-  letter-spacing:.28em;
+  font-size:clamp(15px,2.7vw,21px);
+  font-weight:700;
+  letter-spacing:.22em;
   line-height:1.25;
 }
 .for-wedding{
   font-family:var(--serif);
   font-style:italic;
   font-weight:400;
-  font-size:clamp(16px,3vw,22px);
+  font-size:clamp(16px,2.9vw,21px);
   line-height:1.25;
-  letter-spacing:.04em;
+  letter-spacing:.03em;
   color:var(--peacock-green);
 }
 .names{
-  font-family:var(--serif);
-  font-style:italic;
-  font-weight:500;
-  font-size:clamp(32px,6.6vw,54px);
-  line-height:1.08;
+  font-family:var(--script);
+  font-weight:400;
+  font-size:clamp(38px,7.8vw,64px);
+  line-height:1.12;
   color:var(--peacock);
   text-wrap:balance;
   max-width:100%;
-  padding:0 4px;
+  padding:2px 6px;
 }
+
+.cue{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(15px,2.8vw,19px);
+  letter-spacing:.05em;
+  color:var(--dark-rose);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  transition:opacity .7s ease;
+}
+.hero.touched .cue,.hero.done .cue{opacity:.18}
+.hero.done .cue{opacity:0;pointer-events:none}
+.hand{width:8px;height:8px;border-radius:50%;background:var(--dark-rose);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(12px);opacity:.3}}
 
 /* Interactive heart container */
 .heart-wrap{
   position:relative;
-  width:min(100%,520px);
+  width:min(100%,510px);
   aspect-ratio:1/1;
   container-type:inline-size;
   touch-action:none;
   cursor:grab;
-  margin:clamp(0px,1svh,8px) auto;
+  margin:clamp(0px,.6svh,6px) auto;
   -webkit-tap-highlight-color:transparent;
   user-select:none;
 }
 .heart-wrap.revealed{touch-action:pan-y;cursor:default}
 
-/* Layer 2: Deep peacock-blue & peacock-green SVG heart */
+/* Layer 2: Dark pink / ruby-crimson SVG heart */
 .heart-svg{
   position:absolute;
   inset:0;
@@ -139,16 +173,16 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
   height:100%;
   z-index:1;
   pointer-events:none;
-  filter:drop-shadow(0 12px 26px rgba(0,47,62,.22));
+  filter:drop-shadow(0 12px 28px rgba(89,8,35,.28));
 }
 
-/* Layer 3: Wedding date strictly inside heart safe zone */
+/* Layer 3: Wedding sentence strictly inside heart safe zone */
 .heart-text{
   position:absolute;
   left:50%;
-  top:16.5%;
-  height:48.5%;
-  width:72%;
+  top:17.5%;
+  height:47.5%;
+  width:70%;
   transform:translateX(-50%);
   z-index:2;
   color:var(--ivory);
@@ -157,61 +191,29 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:clamp(5px,2cqw,12px);
   pointer-events:none;
 }
-.h-date-main{
+.h-sentence{
   font-family:var(--serif);
-  font-size:clamp(28px,7.2cqw,42px);
-  font-weight:500;
-  line-height:1.15;
+  font-size:clamp(20px,5.1cqw,30px);
+  font-weight:400;
+  line-height:1.45;
   color:var(--ivory);
-  letter-spacing:.01em;
+  text-wrap:balance;
 }
-.h-date-main sup{
+.h-date-em{
+  display:inline-block;
+  margin-top:clamp(4px,1.2cqw,10px);
+  font-size:clamp(23px,5.8cqw,34px);
+  font-weight:700;
+  color:#FFF3D1;
+  letter-spacing:.02em;
+}
+.h-date-em sup{
   font-size:.55em;
   vertical-align:super;
   line-height:0;
   margin-left:1px;
-}
-.h-year{
-  font-family:var(--serif);
-  font-size:clamp(24px,6cqw,34px);
-  font-weight:500;
-  line-height:1.15;
-  letter-spacing:.14em;
-  color:#F6E7BE;
-}
-.h-day{
-  font-size:clamp(13px,3.3cqw,18px);
-  letter-spacing:.3em;
-  line-height:1.3;
-  color:var(--ivory);
-  font-weight:500;
-  opacity:.95;
-}
-
-.sep{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  width:42%;
-  margin:2px 0;
-}
-.sep i{
-  flex:1;
-  display:block;
-  height:1px;
-  background:linear-gradient(90deg,transparent,var(--gold));
-}
-.sep i:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
-.sep b{
-  width:6px;
-  height:6px;
-  background:var(--gold);
-  transform:rotate(45deg);
-  flex-shrink:0;
 }
 
 /* Layer 4, 5, 6: Sparkles, permanent floral border, movable interactive petals */
@@ -227,31 +229,26 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
 .border-canvas{z-index:4}
 .petal-canvas{z-index:5}
 
-.cue{font-family:var(--sans);font-size:clamp(12.5px,2.4vw,15px);letter-spacing:.12em;color:var(--peacock-green);display:flex;align-items:center;gap:8px;transition:opacity .8s}
-.heart-wrap.touched~.cue,.hero.done .cue{opacity:0;pointer-events:none;position:absolute}
-.hand{width:8px;height:8px;border-radius:50%;background:var(--rasp);animation:nudge 1.8s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateX(14px);opacity:.3}}
-
 .skip{position:absolute;left:-9999px}
-.skip:focus{left:50%;transform:translateX(-50%);bottom:8px;background:var(--ivory);color:var(--peacock);border:1px solid var(--gold);padding:8px 14px;font-family:var(--sans);font-size:12px;z-index:10}
+.skip:focus{left:50%;transform:translateX(-50%);bottom:8px;background:var(--ivory);color:var(--dark-rose);border:1px solid var(--gold);padding:8px 14px;font-family:var(--serif);font-size:13px;z-index:10}
 
 .diamond{width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
 .love{
   color:var(--rasp);
-  font-size:clamp(13px,2.4vw,16px);
-  font-weight:500;
-  letter-spacing:.24em;
+  font-size:clamp(13px,2.3vw,16px);
+  font-weight:700;
+  letter-spacing:.2em;
 }
 
 /* music */
-.music{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,253,245,.92);display:flex;gap:3px;align-items:flex-end;justify-content:center;padding:14px 0;cursor:pointer;box-shadow:0 4px 14px rgba(0,70,92,.14)}
-.music span{width:3px;height:6px;background:var(--rasp);border-radius:2px}
+.music{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,253,245,.92);display:flex;gap:3px;align-items:flex-end;justify-content:center;padding:14px 0;cursor:pointer;box-shadow:0 4px 14px rgba(89,8,35,.16)}
+.music span{width:3px;height:6px;background:var(--dark-rose);border-radius:2px}
 .music.on span{animation:eq 1s ease-in-out infinite}
 .music.on span:nth-child(2){animation-delay:.25s}
 .music.on span:nth-child(3){animation-delay:.5s}
 @keyframes eq{50%{height:16px}}
 
-:focus-visible{outline:2px solid var(--peacock-green);outline-offset:3px}
+:focus-visible{outline:2px solid var(--dark-rose);outline-offset:3px}
 
 @media (min-width:700px){
   main{margin:24px auto;border-radius:6px;border:1px solid rgba(214,182,109,.35)}

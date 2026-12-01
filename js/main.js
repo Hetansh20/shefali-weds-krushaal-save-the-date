@@ -15,12 +15,15 @@
   // --- loader, floaters, heart ---
   const fl = PetalEngine.Floaters($('#floaters'), C.petals.floating), hero = $('#hero');
   const heart = PetalEngine.HeartEngine($('#heart'), C.petals, {
-    onTouch() { if (audio && !mb.dataset.user && !mb.classList.contains('on') && !audio.error) { mb.dataset.user = 1; play(); } },
+    onTouch() {
+      hero.classList.add('touched');
+      if (audio && !mb.dataset.user && !mb.classList.contains('on') && !audio.error) { mb.dataset.user = 1; play(); }
+    },
     onReveal() { hero.classList.add('done'); fl.setCount(C.petals.floatingAfterReveal); }
   });
   $('#skip').addEventListener('click', () => heart.reveal());
   if (reduce) heart.reveal();
-  const logo = new Promise(r => { const i = $('#loader img'); i.complete ? r() : (i.onload = i.onerror = r); });
+  const imgs = [...document.querySelectorAll('#loader img')].map(i => new Promise(r => { i.complete ? r() : (i.onload = i.onerror = r); }));
   const fonts = Promise.race([document.fonts ? document.fonts.ready : 0, new Promise(r => setTimeout(r, 2000))]);
-  Promise.all([logo, fonts]).then(() => setTimeout(() => { $('#loader').classList.add('out'); setTimeout(() => $('#loader').remove(), 1100); }, reduce ? 100 : 1500));
+  Promise.all([...imgs, fonts]).then(() => setTimeout(() => { $('#loader').classList.add('out'); setTimeout(() => $('#loader').remove(), 1100); }, reduce ? 100 : 1800));
 })();
