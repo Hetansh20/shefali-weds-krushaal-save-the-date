@@ -60,9 +60,11 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   padding-top:clamp(18px,4.5svh,44px);
   overflow:hidden;
-  transition:opacity 1s ease,visibility 1s;
+  opacity:0;
+  transition:opacity .5s ease,visibility 1s;
 }
-#loader.out{opacity:0;visibility:hidden}
+#loader.ready{opacity:1}
+#loader.out{opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s}
 .loader-bg{
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;object-position:center 26%;
@@ -76,6 +78,8 @@ svg.deco{position:absolute;pointer-events:none;z-index:1}
   width:min(46vw,210px);height:auto;
   filter:drop-shadow(0 4px 18px rgba(255,253,245,.85));
   opacity:0;transform:scale(.94);
+}
+#loader.ready .loader-logo{
   animation:logoIn 1.3s .1s cubic-bezier(.2,.7,.2,1) forwards;
 }
 @keyframes logoIn{to{opacity:1;transform:none}}
